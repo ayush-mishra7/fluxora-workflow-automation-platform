@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import {
   Zap, Activity, Shield, Globe, ArrowRight, CheckCircle,
   BarChart3, Layers, Sliders, TrendingUp,
-  ChevronDown, ChevronUp, Terminal, Rocket
+  ChevronDown, ChevronUp, Terminal, Rocket, MessageSquare, Users
 } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
@@ -84,22 +84,140 @@ export const Landing: React.FC = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent z-10 h-full w-full pointer-events-none"></div>
             <div className="relative mx-auto max-w-5xl rounded-2xl bg-slate-900 p-2 shadow-2xl shadow-indigo-500/20 border border-slate-800 transform hover:scale-[1.01] transition-transform duration-700 ease-in-out">
               <div className="rounded-xl overflow-hidden bg-slate-900 aspect-[16/9] relative group">
-                {/* Video Loop - Using a reliable tech background video */}
-                <video
-                  className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  poster="https://placehold.co/1200x675/0f172a/1e293b?text=Fluxora+Dashboard"
-                >
-                  <source src="https://v.ftcdn.net/06/66/34/86/700_F_666348624_170viF2HbcD8f123I456J789K0L1M2N3.mp4" type="video/mp4" />
-                  {/* Fallback to a reliable public CDN video if the above fails */}
-                  <source src="https://cdn.coverr.co/videos/coverr-typing-code-on-screen-5026/1080p.mp4" type="video/mp4" />
-                </video>
+                {/* Animated Workflow Builder Preview */}
+                <div className="w-full h-full bg-slate-950 relative overflow-hidden flex items-center justify-center select-none cursor-default">
+                  {/* Grid Background */}
+                  <div className="absolute inset-0 opacity-[0.03]"
+                    style={{
+                      backgroundImage: `radial-gradient(#94a3b8 1px, transparent 1px)`,
+                      backgroundSize: '24px 24px'
+                    }}>
+                  </div>
 
-                {/* Subtle Overlay Glow */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-primary-500/10 to-indigo-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                  {/* Connection Lines (SVG) */}
+                  <svg className="absolute inset-0 w-full h-full pointer-events-none z-0">
+                    <defs>
+                      <linearGradient id="line-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="#6366f1" stopOpacity="0" />
+                        <stop offset="50%" stopColor="#818cf8" stopOpacity="1" />
+                        <stop offset="100%" stopColor="#6366f1" stopOpacity="0" />
+                      </linearGradient>
+                      <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                        <polygon points="0 0, 10 3.5, 0 7" fill="#475569" />
+                      </marker>
+                    </defs>
+
+                    {/* Path 1: Trigger to Filter */}
+                    <path d="M50% 18% V 38%" className="stroke-slate-700" strokeWidth="2" fill="none" markerEnd="url(#arrowhead)" />
+                    {/* Animated Pulse 1 */}
+                    <circle r="4" fill="#818cf8">
+                      <animateMotion dur="3s" repeatCount="indefinite" path="M50% 18% V 38%" />
+                    </circle>
+
+                    {/* Path 2: Filter to CRM (Branch A) */}
+                    <path d="M50% 54% V 62% H 25% V 72%" className="stroke-slate-700" strokeWidth="2" fill="none" markerEnd="url(#arrowhead)" />
+                    <circle r="4" fill="#818cf8">
+                      <animateMotion dur="3s" begin="1s" repeatCount="indefinite" path="M50% 54% V 62% H 25% V 72%" />
+                    </circle>
+
+                    {/* Path 3: Filter to Slack (Branch B) */}
+                    <path d="M50% 54% V 62% H 75% V 72%" className="stroke-slate-700" strokeWidth="2" fill="none" markerEnd="url(#arrowhead)" />
+                    <circle r="4" fill="#818cf8">
+                      <animateMotion dur="3s" begin="1s" repeatCount="indefinite" path="M50% 54% V 62% H 75% V 72%" />
+                    </circle>
+                  </svg>
+
+                  {/* Nodes Container - Using CSS Grid/Flex for positioning */}
+                  <div className="relative z-10 w-full h-full p-8 font-mono text-xs md:text-sm">
+
+                    {/* Node 1: Webhook Trigger */}
+                    <div className="absolute top-[8%] left-1/2 -translate-x-1/2 w-48 bg-slate-900 border border-slate-700 rounded-xl p-3 shadow-xl shadow-indigo-500/10 flex items-center gap-3 animate-float">
+                      <div className="p-2 bg-indigo-500/20 rounded-lg text-indigo-400">
+                        <Zap size={18} />
+                      </div>
+                      <div>
+                        <div className="text-slate-300 font-bold">New Lead Hook</div>
+                        <div className="text-slate-500 text-[10px]">On HTTP POST</div>
+                      </div>
+                    </div>
+
+                    {/* Node 2: Logic/Filter */}
+                    <div className="absolute top-[40%] left-1/2 -translate-x-1/2 w-48 bg-slate-900 border border-slate-700 rounded-xl p-3 shadow-xl shadow-blue-500/10 flex items-center gap-3 animate-float" style={{ animationDelay: '1s' }}>
+                      <div className="p-2 bg-blue-500/20 rounded-lg text-blue-400">
+                        <Sliders size={18} />
+                      </div>
+                      <div>
+                        <div className="text-slate-300 font-bold">Filter Region</div>
+                        <div className="text-slate-500 text-[10px]">If region == 'US'</div>
+                      </div>
+                    </div>
+
+                    {/* Node 3: Update CRM */}
+                    <div className="absolute top-[72%] left-[15%] md:left-[20%] w-48 bg-slate-900 border border-slate-700 rounded-xl p-3 shadow-xl shadow-green-500/10 flex items-center gap-3 animate-float" style={{ animationDelay: '2s' }}>
+                      <div className="p-2 bg-green-500/20 rounded-lg text-green-400">
+                        <Users size={18} />
+                      </div>
+                      <div>
+                        <div className="text-slate-300 font-bold">Update CRM</div>
+                        <div className="text-slate-500 text-[10px]">Add User Tag</div>
+                      </div>
+                    </div>
+
+                    {/* Node 4: Send Slack */}
+                    <div className="absolute top-[72%] right-[15%] md:right-[20%] w-48 bg-slate-900 border border-slate-700 rounded-xl p-3 shadow-xl shadow-pink-500/10 flex items-center gap-3 animate-float" style={{ animationDelay: '1.5s' }}>
+                      <div className="p-2 bg-pink-500/20 rounded-lg text-pink-400">
+                        <MessageSquare size={18} />
+                      </div>
+                      <div>
+                        <div className="text-slate-300 font-bold">Team Notify</div>
+                        <div className="text-slate-500 text-[10px]">Send to #sales</div>
+                      </div>
+                    </div>
+
+                    {/* Success Toast */}
+                    <div className="absolute bottom-6 right-6 bg-slate-800 border-l-4 border-green-500 text-white px-4 py-3 rounded shadow-2xl flex items-center gap-3 animate-fade-in-out opacity-0">
+                      <CheckCircle size={16} className="text-green-500" />
+                      <div>
+                        <div className="font-bold text-xs">Workflow 29381 Executed</div>
+                        <div className="text-[10px] text-slate-400">200ms • Successfully finished</div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+                {/* Add Custom Styles for this component in-line or global, but inline for now to avoid side effects */}
+                <style>{`
+                        @keyframes float {
+                            0%, 100% { transform: translateY(0) translateX(-50%); }
+                            50% { transform: translateY(-5px) translateX(-50%); }
+                        }
+                        /* Custom Float for nodes that are NOT centered (remove translate-x-50) */
+                        div:nth-child(3) { animation-name: float-left; }
+                        div:nth-child(4) { animation-name: float-right; }
+
+                        @keyframes float-left {
+                             0%, 100% { transform: translateY(0); }
+                             50% { transform: translateY(-5px); }
+                        }
+                         @keyframes float-right {
+                             0%, 100% { transform: translateY(0); }
+                             50% { transform: translateY(-5px); }
+                        }
+
+                        @keyframes fade-in-out {
+                            0% { opacity: 0; transform: translateY(10px); }
+                            10% { opacity: 1; transform: translateY(0); }
+                            80% { opacity: 1; transform: translateY(0); }
+                            100% { opacity: 0; transform: translateY(-10px); }
+                        }
+                        .animate-float {
+                            animation: float 6s ease-in-out infinite;
+                        }
+                        .animate-fade-in-out {
+                            animation: fade-in-out 4s ease-in-out infinite;
+                            animation-delay: 2.5s;
+                        }
+                    `}</style>
               </div>
             </div>
           </div>
